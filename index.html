@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Procedimentos Periciais - Professor Moreira</title>
+<style>
+:root{--azul:#0b3f73;--azul2:#d9efff;--rosa:#ffe1ef;--verde:#1f8f4d;--vermelho:#b42318;--amarelo:#fff3bf;--fundo:#f4f8fb;--texto:#102033}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eaf6ff,#fff);color:var(--texto)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 20px #0002;position:relative;padding-bottom:82px}.topo{background:var(--azul);color:#fff;text-align:center;padding:16px 12px;border-bottom:5px solid #70b8ec}.topo h1{margin:0;font-size:21px;letter-spacing:.5px}.topo p{margin:6px 0 0;font-size:13px}.tela{display:none;padding:18px}.ativa{display:block}.card{border-radius:18px;padding:18px;box-shadow:0 6px 18px #0001;border:1px solid #d9e8f5}.inicio{background:var(--azul2)}.questao{background:var(--azul2)}.explicacao{background:var(--rosa)}label{font-weight:bold;display:block;margin-top:12px}input{width:100%;padding:14px;border-radius:12px;border:2px solid #bdd8ea;font-size:17px;margin-top:6px}.btn{border:0;border-radius:14px;padding:14px 16px;font-weight:bold;font-size:16px;cursor:pointer}.btn-primary{background:var(--azul);color:#fff;width:100%;margin-top:16px}.btn-sec{background:#e6eef6;color:#123}.btn-ok{background:var(--verde);color:#fff}.btn-danger{background:var(--vermelho);color:#fff}.status{display:flex;gap:8px;justify-content:space-between;align-items:center;background:#eef7ff;padding:10px 14px;border-bottom:1px solid #d5e8f7;font-size:14px;font-weight:bold}.barra{height:10px;background:#d9e8f5;border-radius:20px;overflow:hidden;margin-top:8px}.progresso{height:100%;width:0;background:var(--azul);transition:.3s}.enunciado{font-size:17px;line-height:1.45}.alternativas{display:grid;gap:10px;margin-top:16px}.alt{background:#fff;border:2px solid #c9ddeb;border-radius:14px;padding:13px;text-align:left;font-size:16px;line-height:1.3}.alt.sel{border-color:var(--azul);background:#eef8ff}.alt.correta{border-color:var(--verde);background:#eafff1}.alt.errada{border-color:var(--vermelho);background:#fff0f0}.feedback{margin-top:14px;padding:12px;border-radius:12px;font-weight:bold}.fb-ok{background:#eafff1;color:var(--verde)}.fb-err{background:#fff0f0;color:var(--vermelho)}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid #d6e2ee;padding:10px;display:flex;gap:8px;box-shadow:0 -4px 14px #0001}.nav button{flex:1}.mini{font-size:13px;color:#41566b}.pill{display:inline-block;background:#fff;border:1px solid #b7d6ea;border-radius:999px;padding:6px 10px;margin:4px 4px 0 0;font-size:13px;font-weight:bold}.resumo{background:var(--amarelo);padding:12px;border-radius:12px;margin-top:12px}.hide{display:none!important}h2{margin-top:0;color:#0b3f73}.gabarito{font-size:22px;font-weight:bold;color:var(--verde)}ul{padding-left:20px}.final{background:linear-gradient(180deg,#d9efff,#ffe1ef)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo"><h1>CURSO DE CONTABILIDADE<br>PROFESSOR MOREIRA</h1><p>Quiz Mobile – NBC TP 01 (R1) • Procedimentos Periciais</p></div>
+  <div id="status" class="status hide"><span id="aluno"></span><span id="placar">0/20</span></div>
+  <div id="barWrap" class="barra hide"><div id="prog" class="progresso"></div></div>
+
+  <section id="inicio" class="tela ativa">
+    <div class="card inicio">
+      <h2>Procedimentos Periciais</h2>
+      <p><b>TREINAMENTO PESADO.</b> QUIZ PERÍCIA CONTÁBIL.</p>
+      <label>Nome do aluno</label><input id="nome" placeholder="Digite seu nome">
+      <label>WhatsApp</label><input id="whats" placeholder="Digite seu WhatsApp">
+      <button class="btn btn-primary" onclick="iniciar()">COMEÇAR QUIZ</button>
+      <div class="resumo"><b>Como funciona:</b><br>1 tela com questão → 1 tela com comentário completo → placar parcial durante o quiz.</div>
+    </div>
+  </section>
+
+  <section id="quiz" class="tela">
+    <div class="card questao">
+      <div class="mini" id="numQ"></div>
+      <h2 id="tituloQ"></h2>
+      <div class="enunciado" id="enunciado"></div>
+      <div class="alternativas" id="alts"></div>
+      <div id="feedback" class="feedback hide"></div>
+    </div>
+  </section>
+
+  <section id="comentario" class="tela">
+    <div class="card explicacao">
+      <div class="mini" id="numC"></div>
+      <h2>Comentário da Questão</h2>
+      <div class="gabarito" id="gab"></div>
+      <div id="coment"></div>
+      <div class="resumo" id="parcial"></div>
+    </div>
+  </section>
+
+  <section id="final" class="tela">
+    <div class="card final">
+      <h2>Resultado Final</h2>
+      <p id="resultadoFinal" style="font-size:22px;font-weight:bold"></p>
+      <div id="mensagemFinal"></div>
+      <div class="resumo"><b>Professor Moreira</b><br>Trabalhando 24 horas por dia para sua aprovação no Exame de Suficiência.</div>
+      <button class="btn btn-primary" onclick="reiniciarTudo()">REINICIAR QUIZ</button>
+    </div>
+  </section>
+</div>
+
+<div id="nav" class="nav hide">
+  <button class="btn btn-sec" onclick="voltar()">VOLTAR</button>
+  <button id="btnProx" class="btn btn-primary" onclick="proximo()">AVANÇAR</button>
+</div>
+<script>
+const qs=[
+{t:'Questão 01',e:'Acerca dos procedimentos periciais previstos na NBC TP 01 (R1), a busca de informações mediante entrevista com conhecedores do objeto ou de fato relacionado à perícia denomina-se:',a:['Exame','Indagação','Vistoria','Certificação'],c:1,com:'Indagação é o procedimento utilizado quando o perito busca informações por meio de entrevista com pessoas que conhecem o objeto ou fato relacionado à perícia. Exame é análise documental; vistoria é verificação in loco; certificação é atestar veracidade.'},
+{t:'Questão 02',e:'Durante uma perícia contábil, o perito analisou livros contábeis, registros de transações, notas fiscais e documentos auxiliares. Esse procedimento pericial é denominado:',a:['Vistoria','Exame','Mensuração','Arbitramento'],c:1,com:'Exame é a análise de livros, registros de transações e documentos. A pegadinha é confundir com vistoria, que envolve verificação no local.'},
+{t:'Questão 03',e:'O perito foi até o estoque da entidade para verificar fisicamente a existência de determinados bens indicados no processo. Segundo a NBC TP 01, o procedimento realizado foi:',a:['Vistoria','Indagação','Avaliação','Certificação'],c:0,com:'Vistoria é a verificação ou constatação de coisas, bens, pessoas, situações ou locais. A palavra-chave é ir ao local, verificar in loco.'},
+{t:'Questão 04',e:'Em uma perícia, houve controvérsia sobre o valor devido entre as partes. O perito solucionou a divergência mediante critério técnico-científico. Esse procedimento é:',a:['Mensuração','Arbitramento','Indagação','Exame'],c:1,com:'Arbitramento é a determinação de valores ou quantidades, ou a solução de controvérsia, por critério técnico-científico.'},
+{t:'Questão 05',e:'O perito precisou medir fisicamente uma área utilizada por uma empresa para calcular o valor de indenização. O procedimento pericial adequado é:',a:['Avaliação','Certificação','Mensuração','Investigação'],c:2,com:'Mensuração está relacionada à medição física: área, volume, quantidade, extensão ou dimensão. Avaliação é atribuir valor; mensuração é medir.'},
+{t:'Questão 06',e:'Na perícia de apuração de haveres, o perito estimou o valor de bens, direitos e obrigações de uma sociedade. Esse procedimento denomina-se:',a:['Avaliação','Vistoria','Indagação','Recálculo'],c:0,com:'Avaliação é o procedimento de estimar o valor de bens, direitos, obrigações, despesas, receitas ou patrimônio. Recálculo não é procedimento pericial típico da NBC TP 01.'},
+{t:'Questão 07',e:'O perito atestou a autenticidade de determinado documento apresentado nos autos, declarando sua conformidade com a informação verificada. O procedimento é:',a:['Exame','Certificação','Investigação','Arbitramento'],c:1,com:'Certificação consiste em atestar a informação trazida ao laudo ou parecer, conferindo autenticidade ou veracidade ao fato/documento analisado.'},
+{t:'Questão 08',e:'O perito realizou diligências para descobrir fatos que estavam ocultos e não claramente evidenciados nos documentos apresentados. O procedimento é:',a:['Investigação','Vistoria','Avaliação','Mensuração'],c:0,com:'Investigação é a pesquisa que busca trazer ao laudo o que está oculto ou não aparente. A palavra-chave é descobrir fatos não evidentes.'},
+{t:'Questão 09',e:'Julgue: “Vistoria é a análise de livros, registros de transações e documentos.” Essa afirmativa está:',a:['Correta, pois vistoria é exame documental','Correta, pois vistoria substitui a indagação','Incorreta, pois a definição corresponde ao exame','Incorreta, pois a definição corresponde à certificação'],c:2,com:'A afirmativa está incorreta. Análise de livros, registros e documentos é exame. Vistoria é constatação in loco.'},
+{t:'Questão 10',e:'Julgue: “Exame é o procedimento pericial que consiste na análise de livros, registros de transações e documentos.” A afirmativa está:',a:['Correta','Incorreta, pois isso é vistoria','Incorreta, pois isso é arbitramento','Incorreta, pois isso é mensuração'],c:0,com:'A afirmativa está correta. Exame é o procedimento documental por excelência na perícia contábil.'},
+{t:'Questão 11',e:'Em uma perícia trabalhista, o perito entrevistou empregados e ex-empregados para obter informações sobre fatos relacionados ao objeto da perícia. Esse procedimento é:',a:['Certificação','Indagação','Exame','Avaliação'],c:1,com:'Entrevistas e perguntas a pessoas conhecedoras do fato caracterizam indagação.'},
+{t:'Questão 12',e:'Em perícia para apurar danos em mercadorias, o perito compareceu ao depósito e verificou o estado físico dos produtos. O procedimento realizado foi:',a:['Exame','Vistoria','Arbitramento','Investigação'],c:1,com:'Comparecer ao local e verificar fisicamente bens ou situações caracteriza vistoria.'},
+{t:'Questão 13',e:'Na perícia de uma sociedade, o perito atribuiu valor econômico a máquinas e equipamentos para fins de partilha societária. O procedimento utilizado foi:',a:['Avaliação','Mensuração','Indagação','Certificação'],c:0,com:'Atribuir valor econômico é avaliação. Mensuração seria medir quantidade, área, volume ou dimensão.'},
+{t:'Questão 14',e:'O perito precisou determinar a quantidade de mercadorias existente em determinado lote, mediante contagem física. O procedimento é:',a:['Mensuração','Avaliação','Arbitramento','Certificação'],c:0,com:'Determinar quantidade por medição ou contagem física se enquadra em mensuração.'},
+{t:'Questão 15',e:'Quando o perito utiliza critério técnico-científico para fixar valor ou quantidade diante de controvérsia entre as partes, ele realiza:',a:['Vistoria','Indagação','Arbitramento','Exame'],c:2,com:'Arbitramento resolve controvérsia ou determina valores/quantidades por critério técnico-científico.'},
+{t:'Questão 16',e:'O perito verificou documentos, contratos e registros contábeis para fundamentar sua conclusão no laudo. Esse procedimento é:',a:['Exame','Vistoria','Investigação','Mensuração'],c:0,com:'A análise de documentos, contratos e registros caracteriza exame.'},
+{t:'Questão 17',e:'O perito declarou no laudo que determinada informação conferida em documento oficial era verdadeira e compatível com os dados analisados. Esse procedimento é:',a:['Certificação','Arbitramento','Vistoria','Indagação'],c:0,com:'Certificação é o ato de atestar veracidade, autenticidade ou conformidade de uma informação.'},
+{t:'Questão 18',e:'Em uma perícia contábil, o perito inicialmente examinou notas fiscais e, depois, foi ao estabelecimento conferir fisicamente os bens descritos nesses documentos. Os procedimentos foram, respectivamente:',a:['Vistoria e Exame','Exame e Vistoria','Indagação e Arbitramento','Certificação e Avaliação'],c:1,com:'Primeiro houve análise documental: exame. Depois houve conferência física no local: vistoria.'},
+{t:'Questão 19',e:'O perito entrevistou o contador da empresa e, posteriormente, realizou pesquisas para identificar operações não evidenciadas nos registros formais. Os procedimentos foram, respectivamente:',a:['Indagação e Investigação','Investigação e Indagação','Exame e Certificação','Vistoria e Avaliação'],c:0,com:'Entrevista é indagação. Pesquisa para descobrir fatos ocultos ou não aparentes é investigação.'},
+{t:'Questão 20',e:'Acerca dos procedimentos periciais, assinale a alternativa correta:',a:['Vistoria é a análise de livros e documentos','Indagação é a entrevista com conhecedores do objeto ou fato','Avaliação é a medição física de bens e áreas','Exame é a solução de controvérsia por critério técnico-científico'],c:1,com:'A alternativa correta é a indagação. Vistoria é verificação in loco; avaliação é estimar valor; exame é análise documental. Solução por critério técnico-científico é arbitramento.'}
+];
+let idx=0,score=0,respondidas=[],modo='q';
+function $(id){return document.getElementById(id)}
+function iniciar(){let n=$('nome').value.trim(),w=$('whats').value.trim(); if(!n||!w){alert('Preencha nome e WhatsApp para liberar o quiz.');return} localStorage.setItem('pm_pericia_nome',n); localStorage.setItem('pm_pericia_whats',w); $('aluno').textContent=n; $('inicio').classList.remove('ativa'); $('quiz').classList.add('ativa'); $('status').classList.remove('hide'); $('barWrap').classList.remove('hide'); $('nav').classList.remove('hide'); renderQ();}
+function renderQ(){modo='q';$('quiz').classList.add('ativa');$('comentario').classList.remove('ativa');$('final').classList.remove('ativa');let q=qs[idx];$('numQ').textContent=`Questão ${idx+1} de ${qs.length}`;$('tituloQ').textContent=q.t;$('enunciado').innerHTML=q.e;$('feedback').className='feedback hide';$('feedback').innerHTML='';let html='';q.a.forEach((x,i)=>{html+=`<button class="alt" onclick="responder(${i})"><b>${String.fromCharCode(65+i)})</b> ${x}</button>`});$('alts').innerHTML=html;update();$('btnProx').textContent='AVANÇAR';}
+function responder(i){if(respondidas[idx]!==undefined)return; respondidas[idx]=i; let q=qs[idx]; if(i===q.c)score++; [...document.querySelectorAll('.alt')].forEach((b,k)=>{if(k===q.c)b.classList.add('correta'); if(k===i&&i!==q.c)b.classList.add('errada')}); let ok=i===q.c; $('feedback').className='feedback '+(ok?'fb-ok':'fb-err'); $('feedback').innerHTML=ok?'✅ Correto! Toque em AVANÇAR para ver o comentário.':'❌ Incorreto. Toque em AVANÇAR para ver o comentário.'; update();}
+function renderC(){modo='c';$('quiz').classList.remove('ativa');$('comentario').classList.add('ativa');let q=qs[idx], letra=String.fromCharCode(65+q.c);$('numC').textContent=`Comentário da Questão ${idx+1}`;$('gab').textContent=`Gabarito: ${letra}`;$('coment').innerHTML=`<p>${q.com}</p><div class='resumo'><b>Macete:</b><br>Exame = documentos • Vistoria = local • Indagação = entrevista • Investigação = fatos ocultos • Arbitramento = controvérsia técnica • Mensuração = medir • Avaliação = atribuir valor • Certificação = atestar.</div>`;let bloco=(idx+1)%5===0||idx===qs.length-1; $('parcial').innerHTML= bloco?`<b>Placar parcial:</b> ${score} acertos de ${idx+1} questões.`:`<b>Placar atual:</b> ${score} acertos até agora.`;$('btnProx').textContent=idx===qs.length-1?'VER RESULTADO':'PRÓXIMA';update();}
+function proximo(){if(document.getElementById('inicio').classList.contains('ativa'))return;if(modo==='q'){if(respondidas[idx]===undefined){alert('Marque uma alternativa antes de avançar.');return} renderC();return} if(idx<qs.length-1){idx++;renderQ()}else{renderFinal()}}
+function voltar(){if(modo==='c'){renderQ();return} if(idx>0){idx--;renderC();}}
+function renderFinal(){modo='f';$('comentario').classList.remove('ativa');$('quiz').classList.remove('ativa');$('final').classList.add('ativa');$('btnProx').textContent='FIM';let pct=Math.round(score/qs.length*100);$('resultadoFinal').textContent=`${score}/${qs.length} acertos (${pct}%)`;let msg=pct>=80?'Excelente desempenho! Você domina os procedimentos periciais.':pct>=60?'Bom resultado! Revise as pegadinhas entre exame, vistoria, avaliação e mensuração.':'Revise o mapa dos procedimentos e refaça o quiz para fixar.';$('mensagemFinal').innerHTML=`<p>${msg}</p>`;update();}
+function update(){$('placar').textContent=`${score}/${qs.length}`;$('prog').style.width=`${Math.round(((idx+(modo==='c'||modo==='f'?1:0))/qs.length)*100)}%`;}
+function reiniciarTudo(){idx=0;score=0;respondidas=[];$('final').classList.remove('ativa');renderQ();}
+window.onload=()=>{let n=localStorage.getItem('pm_pericia_nome'); if(n){$('nome').value=n;$('whats').value=localStorage.getItem('pm_pericia_whats')||'';}}
+</script>
+</body>
+</html>
